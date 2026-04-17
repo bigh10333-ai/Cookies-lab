@@ -1,0 +1,228 @@
+import React, { useState } from 'react';
+import { Phone, MapPin, Facebook, Music } from 'lucide-react';
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState('social'); // 'social' | 'brand'
+
+  // --- مكونات الواجهة المشتركة ---
+  const GlassCard = ({ children, className = '' }) => (
+    <div className={`bg-white/10 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.1)] rounded-3xl ${className}`}>
+      {children}
+    </div>
+  );
+
+  const LogoIcon = () => (
+    <div className="relative w-16 h-16 mx-auto flex items-center justify-center">
+      {/* قاعدة الكوكيز */}
+      <div className="absolute inset-0 bg-[#8B4513] rounded-full shadow-inner overflow-hidden">
+        {/* قطع الشوكولاتة */}
+        <div className="absolute w-2 h-2 bg-[#3e1f08] rounded-full top-3 left-4"></div>
+        <div className="absolute w-3 h-3 bg-[#3e1f08] rounded-full top-8 left-3"></div>
+        <div className="absolute w-2 h-2 bg-[#3e1f08] rounded-full top-5 right-4"></div>
+        <div className="absolute w-3 h-3 bg-[#3e1f08] rounded-full top-10 right-5"></div>
+        <div className="absolute w-2 h-2 bg-[#3e1f08] rounded-full bottom-3 left-7"></div>
+      </div>
+      {/* تأثير الزجاج لزجاجة المختبر */}
+      <div className="absolute inset-0 bg-gradient-to-tr from-cyan-400/30 to-transparent rounded-full backdrop-blur-[2px]"></div>
+    </div>
+  );
+
+  // --- العروض (Views) ---
+  const BrandView = () => (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {/* وجه بطاقة العمل */}
+      <GlassCard className="p-8 aspect-[1.58/1] flex flex-col justify-between relative overflow-hidden group">
+        <div className="absolute -right-10 -top-10 w-40 h-40 bg-orange-500/20 rounded-full blur-3xl"></div>
+        <div className="absolute -left-10 -bottom-10 w-40 h-40 bg-cyan-500/20 rounded-full blur-3xl"></div>
+        
+        <div className="flex justify-between items-start z-10">
+          <div>
+            <h2 className="text-3xl font-extrabold text-white tracking-tight">كوكيز لاب</h2>
+            <p className="text-orange-200 font-medium tracking-widest text-sm mt-1">COOKIES LAB</p>
+          </div>
+          <LogoIcon />
+        </div>
+        
+        <div className="z-10 mt-auto">
+          <p className="text-white/80 text-sm mb-4 max-w-[80%] leading-relaxed">
+            مزيج من الفخامة والحداثة، نخبز بحب من قلب عروس البحر الأحمر.
+          </p>
+          <div className="h-px w-full bg-white/20 mb-4"></div>
+          <div className="flex items-center gap-2 text-white/90">
+            <MapPin size={16} className="text-orange-300"/>
+            <span className="text-sm">بورتسودان، السودان</span>
+          </div>
+        </div>
+      </GlassCard>
+
+      {/* ظهر بطاقة العمل (التواصل) */}
+      <GlassCard className="p-8 aspect-[1.58/1] flex flex-col justify-center relative overflow-hidden">
+         <div className="absolute inset-0 bg-gradient-to-br from-[#1a1c29]/50 to-[#2d1b11]/50 mix-blend-overlay"></div>
+         <div className="z-10 space-y-5">
+            <a href="tel:+249962255574" className="flex items-center gap-4 text-white hover:text-orange-300 transition-colors bg-white/5 p-3 rounded-2xl border border-white/10">
+              <div className="bg-orange-500/20 p-2 rounded-xl"><Phone size={20} /></div>
+              <span className="text-lg tracking-wider" dir="ltr">+249 96 225 5574</span>
+            </a>
+            <a href="https://vm.tiktok.com/ZS9LCH7r69y35-jauLk/" target="_blank" rel="noreferrer" className="flex items-center gap-4 text-white hover:text-cyan-300 transition-colors bg-white/5 p-3 rounded-2xl border border-white/10">
+              <div className="bg-cyan-500/20 p-2 rounded-xl"><Music size={20} /></div>
+              <span className="text-lg">Tiktok: @CookiesLab</span>
+            </a>
+            <a href="https://www.facebook.com/share/18MKPcNNhL/" target="_blank" rel="noreferrer" className="flex items-center gap-4 text-white hover:text-blue-300 transition-colors bg-white/5 p-3 rounded-2xl border border-white/10">
+              <div className="bg-blue-500/20 p-2 rounded-xl"><Facebook size={20} /></div>
+              <span className="text-lg">Facebook Page</span>
+            </a>
+         </div>
+      </GlassCard>
+
+      {/* ختم التغليف / الملصق */}
+      <GlassCard className="p-8 md:col-span-2 flex flex-col items-center justify-center text-center">
+        <h3 className="text-white text-xl font-bold mb-6">ختم التغليف (Sticker Label)</h3>
+        <div className="w-48 h-48 rounded-full border-4 border-dashed border-orange-300/50 p-2 flex items-center justify-center relative bg-white/5 backdrop-blur-md">
+           <div className="absolute inset-2 border border-white/20 rounded-full flex flex-col items-center justify-center bg-gradient-to-b from-[#2a1610] to-[#111827]">
+              <LogoIcon />
+              <h4 className="text-white font-bold mt-2">كوكيز لاب</h4>
+              <p className="text-xs text-orange-200 mt-1">بورتسودان</p>
+           </div>
+        </div>
+      </GlassCard>
+    </div>
+  );
+
+  const SocialMediaView = () => (
+    <div className="flex flex-col items-center gap-8">
+      
+      {/* --- منشور 1: التخرج --- */}
+      <div className="w-full max-w-md relative group">
+        <div className="absolute -inset-1 bg-gradient-to-r from-orange-600 to-cyan-600 rounded-3xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+        
+        {/* حاوية المنشور (مربع) */}
+        <div className="relative aspect-square w-full bg-[#11151c] rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/20 flex flex-col">
+          {/* خلفية المنشور */}
+          <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
+             <div className="absolute top-[-20%] right-[-10%] w-[70%] h-[70%] bg-orange-500/20 rounded-full blur-[80px]"></div>
+             <div className="absolute bottom-[-10%] left-[-20%] w-[60%] h-[60%] bg-cyan-500/20 rounded-full blur-[80px]"></div>
+             {/* نقوش هندسية خفيفة */}
+             <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+          </div>
+
+          {/* رأس المنشور */}
+          <div className="z-10 p-5 flex justify-between items-center w-full">
+             <div className="flex items-center gap-2">
+               <div className="w-8 h-8 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center p-1 border border-white/20">
+                 <LogoIcon />
+               </div>
+               <span className="text-white/90 font-bold text-sm">كوكيز لاب</span>
+             </div>
+             <div className="px-3 py-1 bg-white/10 backdrop-blur-md rounded-full border border-white/20 text-xs text-orange-200 flex items-center gap-1">
+               <MapPin size={12} /> بورتسودان
+             </div>
+          </div>
+
+          {/* المحتوى البصري: كوكيز بقبعة التخرج */}
+          <div className="z-10 flex-1 flex flex-col items-center justify-center relative mt-4">
+             {/* توهج خلف الكوكيز */}
+             <div className="absolute w-40 h-40 bg-orange-400/30 rounded-full blur-2xl"></div>
+             
+             {/* تكوين الكوكيز والقبعة */}
+             <div className="relative w-48 h-48 animate-[bounce_4s_infinite]">
+                {/* قبعة التخرج */}
+                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-32 h-16 z-20 flex flex-col items-center drop-shadow-xl">
+                  {/* أعلى القبعة */}
+                  <div className="w-24 h-10 bg-[#1a1a1a] border-2 border-gray-800 skew-x-[45deg] origin-bottom -rotate-[25deg] shadow-lg rounded-sm relative z-20"></div>
+                  {/* قاعدة القبعة */}
+                  <div className="w-14 h-6 bg-[#222] rounded-b-xl relative -top-3 z-10 border-b border-gray-700"></div>
+                  {/* الشريط (Tassel) */}
+                  <div className="absolute top-2 -right-4 w-10 h-16 border-r-2 border-yellow-500 rounded-br-full z-30">
+                    <div className="absolute bottom-[-4px] right-[-6px] w-3 h-5 bg-yellow-500 rounded-sm"></div>
+                  </div>
+                </div>
+
+                {/* الكوكيز */}
+                <div className="absolute inset-4 bg-[#8B4513] rounded-full shadow-[inset_-10px_-10px_20px_rgba(0,0,0,0.5),0_10px_20px_rgba(0,0,0,0.5)] overflow-hidden z-10 border border-[#a0522d]">
+                  {/* ملمس الكوكيز وقطع الشوكولاتة */}
+                  <div className="absolute w-4 h-4 bg-[#3e1f08] rounded-full top-6 left-8 shadow-inner"></div>
+                  <div className="absolute w-5 h-4 bg-[#3e1f08] rounded-[40%] top-12 left-5 shadow-inner transform rotate-12"></div>
+                  <div className="absolute w-4 h-5 bg-[#3e1f08] rounded-full top-8 right-8 shadow-inner"></div>
+                  <div className="absolute w-6 h-5 bg-[#3e1f08] rounded-[60%] top-20 right-6 shadow-inner transform -rotate-12"></div>
+                  <div className="absolute w-4 h-4 bg-[#3e1f08] rounded-full bottom-8 left-12 shadow-inner"></div>
+                  <div className="absolute w-5 h-5 bg-[#3e1f08] rounded-full bottom-6 right-12 shadow-inner"></div>
+                  <div className="absolute w-3 h-3 bg-[#3e1f08] rounded-full top-16 left-16 shadow-inner"></div>
+                </div>
+             </div>
+
+             {/* نص المنشور */}
+             <GlassCard className="mt-6 p-4 px-8 border-white/30 bg-black/40 text-center transform hover:scale-105 transition-transform">
+                <h1 className="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-l from-orange-300 via-white to-cyan-200 leading-tight drop-shadow-sm">
+                  كوكيزنا حاضرة<br/>فـ افراحك
+                </h1>
+             </GlassCard>
+          </div>
+
+          {/* تذييل المنشور */}
+          <div className="z-10 p-4 pb-5 w-full">
+            <div className="flex justify-between items-center bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-3 px-5">
+               <div className="text-white font-medium text-sm flex items-center gap-2" dir="ltr">
+                  <Phone size={14} className="text-orange-400"/> 096 225 5574
+               </div>
+               <div className="flex gap-3 text-white/70">
+                  <Facebook size={18} className="hover:text-blue-400 cursor-pointer"/>
+                  <Music size={18} className="hover:text-pink-400 cursor-pointer"/>
+               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  );
+
+  return (
+    <div dir="rtl" className="min-h-screen bg-[#0f1115] font-sans overflow-x-hidden selection:bg-orange-500/30">
+      {/* خلفية متحركة */}
+      <div className="fixed inset-0 z-0 opacity-40 pointer-events-none">
+        <div className="absolute top-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-orange-700/20 blur-[120px] mix-blend-screen"></div>
+        <div className="absolute bottom-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-cyan-700/20 blur-[120px] mix-blend-screen"></div>
+      </div>
+
+      <div className="relative z-10 container mx-auto px-4 py-8 max-w-5xl">
+        
+        {/* الترويسة الرئيسية */}
+        <header className="mb-12 text-center space-y-4">
+          <div className="inline-block p-4 bg-white/5 backdrop-blur-2xl rounded-full border border-white/10 shadow-xl mb-4">
+            <LogoIcon />
+          </div>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+            الهوية البصرية <span className="text-transparent bg-clip-text bg-gradient-to-l from-orange-400 to-cyan-400">كوكيز لاب</span>
+          </h1>
+          <p className="text-white/60 max-w-xl mx-auto text-lg">
+            تصميم يجمع بين الحداثة (الواجهة الزجاجية)، الدفء (الشوكولاتة)، وروح عروس البحر الأحمر بورتسودان.
+          </p>
+        </header>
+
+        {/* أزرار التنقل */}
+        <div className="flex justify-center mb-10">
+          <GlassCard className="flex p-1 bg-white/5 rounded-full border-white/10">
+            <button 
+              onClick={() => setActiveTab('social')}
+              className={`px-6 py-3 rounded-full text-sm font-bold transition-all duration-300 ${activeTab === 'social' ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg' : 'text-white/60 hover:text-white'}`}
+            >
+              تصاميم السوشيال ميديا
+            </button>
+            <button 
+              onClick={() => setActiveTab('brand')}
+              className={`px-6 py-3 rounded-full text-sm font-bold transition-all duration-300 ${activeTab === 'brand' ? 'bg-gradient-to-r from-cyan-500 to-cyan-600 text-white shadow-lg' : 'text-white/60 hover:text-white'}`}
+            >
+              عناصر الهوية والبطاقات
+            </button>
+          </GlassCard>
+        </div>
+
+        {/* المحتوى المتغير */}
+        <div className="transition-all duration-500 ease-in-out">
+          {activeTab === 'brand' ? <BrandView /> : <SocialMediaView />}
+        </div>
+
+      </div>
+    </div>
+  );
+}
